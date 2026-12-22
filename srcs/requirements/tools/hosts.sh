@@ -6,7 +6,7 @@ set -eu
 
 ACTION=${1:-}
 DOMAIN=${2:?usage: hosts.sh create|delete DOMAIN}
-MARK="# inception"
+MARK="# compose-stack"
 
 hosts_delete() {
     sudo sed -i "/ ${MARK}\$/d" /etc/hosts

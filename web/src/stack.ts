@@ -34,7 +34,7 @@ export const SCENARIOS: Scenario[] = [
       { at: "nginx", from: "host", text: "nginx only speaks TLS 1.2 and 1.3 on this port.", ref: r("nginx/default.conf", "ssl_protocols TLSv1.2 TLSv1.3;") },
       { at: "certs", from: "nginx", text: "It presents the server certificate from the certs volume, mounted read-only. certs.sh signed it with a local CA that the browser has to trust.", ref: r("nginx/default.conf", "ssl_certificate $CERTIFICATE_PATH;") },
       { at: "nginx", from: "certs", text: "The path / is not a file, so try_files falls back to /index.php.", ref: r("nginx/default.conf", "try_files $uri $uri/ /index.php?$args;") },
-      { at: "wordpress", from: "nginx", text: "A .php path goes over FastCGI to the wordpress container on port 9000, by its service name on the inception network.", ref: r("nginx/default.conf", "fastcgi_pass wordpress:$WORDPRESS_PORT;") },
+      { at: "wordpress", from: "nginx", text: "A .php path goes over FastCGI to the wordpress container on port 9000, by its service name on the stack network.", ref: r("nginx/default.conf", "fastcgi_pass wordpress:$WORDPRESS_PORT;") },
       { at: "web", from: "wordpress", text: "php-fpm runs index.php from the web volume, the same folder nginx reads static files from.", ref: r("srcs/docker-compose.yml", "- web:${VOLUME_WORDPRESS_MOUNT_PATH:?}") },
       { at: "mariadb", from: "wordpress", text: "WordPress queries the database at mariadb:3306, as the user that init.sql created for it.", ref: r("mariadb/tmpl.sql", "GRANT ALL PRIVILEGES ON $WORDPRESS_DB_NAME.*") },
       { at: "db", from: "mariadb", text: "The tables live in the db volume, a folder on the host, so they outlive the container.", ref: r("srcs/docker-compose.yml", "- db:${VOLUME_MARIADB_MOUNT_PATH:?}") },

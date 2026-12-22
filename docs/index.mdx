@@ -10,7 +10,7 @@ description: "nginx with TLS, php-fpm with WordPress and MariaDB, each built fro
   image="assets/explorer.png"
   imageAlt="The stack explorer: a request drawn through nginx, wordpress and mariadb, with the config line behind the current step"
   demo="demo/"
-  github="https://github.com/mlrcbsousa/Inception"
+  github="https://github.com/mlrcbsousa/compose-stack"
 />
 
 <Spec items={[["services", "nginx, php-fpm + WordPress, MariaDB"], ["base", "Alpine, one Dockerfile per service"], ["entry", "port 443 only, TLS 1.2 and 1.3"], ["tests", "stack test in CI: TLS, users, restart, persistence"]]} />

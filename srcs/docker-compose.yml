@@ -38,7 +38,7 @@ x-env-nginx: &env-nginx
   VOLUME_CERTS_MOUNT_PATH:      ${VOLUME_CERTS_MOUNT_PATH:?}
 
 networks:
-  inception:
+  stack:
     driver: bridge
 
 volumes:
@@ -74,7 +74,7 @@ services:
     restart: on-failure
     init: true
     networks:
-      - inception
+      - stack
     volumes:
       - db:${VOLUME_MARIADB_MOUNT_PATH:?}
     environment: *env-mariadb
@@ -93,7 +93,7 @@ services:
     restart: on-failure
     init: true
     networks:
-      - inception
+      - stack
     volumes:
       - web:${VOLUME_WORDPRESS_MOUNT_PATH:?}
     environment:
@@ -112,7 +112,7 @@ services:
     restart: on-failure
     init: true
     networks:
-      - inception
+      - stack
     volumes:
       - web:${VOLUME_WORDPRESS_MOUNT_PATH:?}
       - certs:${VOLUME_CERTS_MOUNT_PATH:?}:ro # read-only
