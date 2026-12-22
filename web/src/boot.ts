@@ -31,7 +31,7 @@ const key = (a: NodeId, b: NodeId) => [a, b].sort().join("-");
 
 const map = $("#map") as unknown as SVGSVGElement;
 map.append(el("rect", { class: "net", x: 6, y: 146, width: 348, height: 100, rx: 10 }));
-map.append(el("text", { class: "netlabel", x: 14, y: 160 }, "network: inception (bridge)"));
+map.append(el("text", { class: "netlabel", x: 14, y: 160 }, "network: stack (bridge)"));
 map.append(el("text", { class: "netlabel", x: 14, y: 300 }, "volumes: folders under ~/data on the host"));
 const edgeEls = new Map<string, SVGLineElement>();
 for (const [a, b, kind] of EDGES) {

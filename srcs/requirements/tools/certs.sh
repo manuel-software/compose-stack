@@ -51,7 +51,7 @@ distinguished_name = dn
 C = PT
 ST = Lisbon
 L = Lisbon
-O = Inception
+O = Compose stack
 OU = Local CA
 CN = ${DOMAIN}
 

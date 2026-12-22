@@ -2,8 +2,8 @@
 
 WordPress in three containers: nginx with TLS 1.2/1.3 on the only published port, php-fpm with WordPress, and MariaDB. Each service is built from its own Alpine Dockerfile and wired with docker compose. Personal learning project.
 
-- **Docs:** https://mlrcbsousa.github.io/Inception/
-- **Stack explorer:** https://mlrcbsousa.github.io/Inception/demo/ (step through a request, a first start or a crash, with the config line behind each step)
+- **Docs:** https://mlrcbsousa.github.io/compose-stack/
+- **Stack explorer:** https://mlrcbsousa.github.io/compose-stack/demo/ (step through a request, a first start or a crash, with the config line behind each step)
 
 ## Quick start
 
@@ -17,4 +17,8 @@ Then open https://msousa.localhost (trust `~/data/certs/msousa_CA.crt` to avoid 
 
 `make clean` removes only this stack; `make fclean` also deletes its data folders.
 
-See [Usage](https://mlrcbsousa.github.io/Inception/usage/), [Architecture](https://mlrcbsousa.github.io/Inception/architecture/) and [Testing](https://mlrcbsousa.github.io/Inception/testing/).
+See [Usage](https://mlrcbsousa.github.io/compose-stack/usage/), [Architecture](https://mlrcbsousa.github.io/compose-stack/architecture/) and [Testing](https://mlrcbsousa.github.io/compose-stack/testing/).
+
+## AI usage
+
+An AI assistant helped write the docs site, the stack explorer, the stack tests and the explanations in the docs.
