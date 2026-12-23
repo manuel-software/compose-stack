@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Shell scripts
         run: shellcheck -S warning tests/stack.sh srcs/requirements/tools/*.sh srcs/requirements/*/tools/run.sh
+      # The stack publishes 443 on the runner. Some runners already have a
+      # listener there; show which one, so a failed "up" says why.
+      - name: Port 443 on the runner
+        run: sudo ss -ltnp 'sport = :443' || true
       - name: make (env, certificates, build, up)
         run: make
       - name: tests/stack.sh
